@@ -80,8 +80,8 @@ function ContactForm() {
 
   return (
     <>
-    <div className="hero mb-40 min-h-screen flex flex-col justify-center items-center relative">
-          <div className="bg-center bg-cover w-full h-full absolute top-0 left-0" style={{ backgroundImage: `url(${contact})` }}></div>
+    <div className="hero mb-40 min-h-screen flex flex-col justify-center items-center relative ">
+          <div className="bg-center bg-cover w-full h-full absolute top-0 left-0  bg-black text-white" style={{ backgroundImage: `url(${contact})` }}></div>
           <div className="bg-black opacity-50 w-full h-full absolute top-0 left-0"></div>
           <div className="hero-content flex flex-col w-full lg:w-2/5 text-center text-white relative">
           <p className="mb-2 font-sans font-semibold">
@@ -90,8 +90,8 @@ function ContactForm() {
             <h1 className="text-5xl font-bold mb-6">Let's work together to make it amazing</h1>
           </div>
         </div>
-    <div className="hero min-h-[80vh] bg-base-900">
-      <div className="hero-content flex-col lg:flex-row-reverse lg:justify-between gap-40 items-center mx-4 lg:mx-36">
+    <div className="hero min-h-[80vh] bg-base-900  bg-black text-white">
+      <div className="hero-content flex-col lg:flex-row-reverse lg:justify-between gap-40 items-center mx-4 lg:mx-36  bg-black text-white">
         <div className="hidden lg:block relative">
           <img
             src={contactImage}
@@ -99,7 +99,7 @@ function ContactForm() {
             className="object-cover w-96 rounded-lg"
           />
         </div>
-        <div className="text-center lg:text-left lg:w-1/2 lg:pl-0">
+        <div className="text-center lg:text-left lg:w-1/2 lg:pl-0  bg-black text-white">
           <h1 className="text-5xl font-bold">Contact Us</h1>
           <p className="py-6">
           <span className="text-4xl font-semibold">R</span>eady to take your authentication system to the next level? Contact

@@ -17,9 +17,9 @@ function ProfileComp() {
     })
 
     const [profileDetail, setProfileDetail] = useState({
-        firstName: user.firstName,
-        lastName: user.lastName,
-        username: user.username
+        firstName: user?.firstName,
+        lastName: user?.lastName,
+        username: user?.username
     });
 
     const [hoverEmail, setHoverEmail] = useState(false);
@@ -122,7 +122,7 @@ function ProfileComp() {
                             <label htmlFor="avatar" className='cursor-pointer'><FaEdit size={20} /></label>
                             <input type="file" id='avatar' className='hidden' onChange={onAvatarSubmit} />
                         </div>
-                        <p className='text-center text-black font-serif font-bold mt-2'>{user.role}</p>
+                        <p className='text-center text-black font-serif font-bold mt-2'>{user ? user.role : ""}</p>
                     </div>
                     <button className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline ml-4">
                         Delete Account
@@ -140,8 +140,8 @@ function ProfileComp() {
                             name='firstName'
                             type="text"
                             onChange={handleInput}
-                            value={profileDetail.firstName}
-                            defaultValue={user.firstName}
+                            value={profileDetail?.firstName}
+                            defaultValue={user?.firstName}
                         />
                     </div>
                     <div className='w-full'>
@@ -154,8 +154,8 @@ function ProfileComp() {
                             type="text"
                             name='lastName'
                             onChange={handleInput}
-                            value={profileDetail.lastName}
-                            defaultValue={user.lastName}
+                            value={profileDetail?.lastName}
+                            defaultValue={user?.lastName}
                         />
                     </div>
                 </div>
@@ -170,7 +170,7 @@ function ProfileComp() {
                                 className="appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow-outline"
                                 id="email"
                                 type="email"
-                                defaultValue={user.email}
+                                defaultValue={user?.email}
                                 readOnly={hoverEmail} // Set readOnly based on hoverEmail state
                                 onMouseEnter={() => setHoverEmail(true)}
                                 onMouseLeave={() => setHoverEmail(false)}
@@ -193,8 +193,8 @@ function ProfileComp() {
                                 name="username"
                                 type="text"
                                 onChange={handleInput}
-                                value={profileDetail.username}
-                                defaultValue={user.username}
+                                value={profileDetail?.username}
+                                defaultValue={user?.username}
                             />
                         </div>
                     </div>

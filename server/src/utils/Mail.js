@@ -1,43 +1,103 @@
 import Mailgen from "mailgen";
 import nodemailer from "nodemailer";
 
-const sendEmail=async (options)=>{
+// const sendEmail=async (options)=>{
+//     const mailGenerator = new Mailgen({
+//         theme: "default",
+//         product: {
+//             name: "Authentication System",
+//             link: process.env.FRONTEND_URL
+//         }
+//     })
+
+//     const emailTextual= mailGenerator.generatePlaintext(options.mailgenContent)
+
+//     const emailHTML=mailGenerator.generate(options.mailgenContent)
+
+//     const transporter = nodemailer.createTransport({
+//     host: process.env.SMTP_HOST,
+//     port: Number(process.env.SMTP_PORT),
+//     auth: {
+//         user: process.env.SMTP_USERNAME,
+//         pass: process.env.SMTP_PASSWORD
+//     }
+// });
+
+
+// try {
+//     const info = await transporter.sendMail(mail);
+//     console.log("EMAIL SENT:", info.messageId);
+//     return info;
+// } catch (error) {
+//     console.log("EMAIL FAILED:", error);
+//     throw error;
+// }
+
+//     const mail={
+//         from:process.env.SMTP_FROM_EMAIL,
+//         to:options.email,
+//         subject:options.subject,
+//         text:emailTextual,
+//         html:emailHTML
+//     }
+
+//     try {
+//         await transporter.sendMail(mail)
+//     } catch (error) {
+//         console.log("Email service failed silently. Make sure you have provided your MAILTRAP credentials in the .env file");
+//         console.log("Error: ", error);
+//     }
+// }
+
+
+
+
+
+const sendEmail = async (options) => {
+
     const mailGenerator = new Mailgen({
         theme: "default",
         product: {
             name: "Authentication System",
             link: process.env.FRONTEND_URL
         }
-    })
+    });
 
-    const emailTextual= mailGenerator.generatePlaintext(options.mailgenContent)
+    const emailTextual = mailGenerator.generatePlaintext(options.mailgenContent);
+    const emailHTML = mailGenerator.generate(options.mailgenContent);
 
-    const emailHTML=mailGenerator.generate(options.mailgenContent)
-
-    const transporter=nodemailer.createTransport({
-        host:process.env.SMTP_HOST,
-        port:process.env.SMTP_PORT,
-        auth:{
-            user:process.env.SMTP_USERNAME,
-            pass:process.env.SMTP_PASSWORD
+    const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT),
+        auth: {
+            user: process.env.SMTP_USERNAME,
+            pass: process.env.SMTP_PASSWORD
         }
-    })
+    });
 
-    const mail={
-        from:process.env.SMTP_FROM_EMAIL,
-        to:options.email,
-        subject:options.subject,
-        text:emailTextual,
-        html:emailHTML
-    }
+    // ✅ STEP 1: CREATE MAIL FIRST
+    const mail = {
+        from: process.env.SMTP_FROM_EMAIL,
+        to: options.email,
+        subject: options.subject,
+        text: emailTextual,
+        html: emailHTML
+    };
 
+    // ✅ STEP 2: SEND MAIL
     try {
-        await transporter.sendMail(mail)
+        const info = await transporter.sendMail(mail);
+        console.log("EMAIL SENT:", info.messageId);
+        return info;
     } catch (error) {
-        console.log("Email service failed silently. Make sure you have provided your MAILTRAP credentials in the .env file");
-        console.log("Error: ", error);
+        console.log("EMAIL FAILED:", error);
+        throw error;
     }
-}
+};
+
+
+
+
 
 const emailVerificationMailgenContent=async (username,verificationUrl)=>{
     return {

@@ -4,8 +4,8 @@ import contact from "../../asset/contact.jpg"
 
 function ContactComp() {
     return (
-        <div className="hero min-h-screen flex flex-col justify-center items-center relative">
-          <div className="bg-center bg-cover w-full h-full absolute top-0 left-0" style={{ backgroundImage: `url(${contact})` }}></div>
+        <div className="hero min-h-screen flex flex-col justify-center items-center relative  bg-black text-white">
+          <div className="bg-center bg-cover w-full h-full absolute top-0 left-0 " style={{ backgroundImage: `url(${contact})` }}></div>
           <div className="bg-black opacity-50 w-full h-full absolute top-0 left-0"></div>
           <div className="hero-content flex flex-col w-full lg:w-2/5 text-center text-white relative">
           <p className="mb-2 font-sans font-semibold">

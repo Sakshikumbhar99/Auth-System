@@ -5,13 +5,13 @@ import serviceHero from "../../asset/serviceHero.jpg";
 function ServiceHero() {
   return (
    
-      <div className="hero mt-14 lg:mt-0 min-h-[80vh] bg-white w-full mx-auto">
-        <div className="hero-content flex-col lg:flex-row items-center justify-between ">
-          <div className="text-center mx-auto w-full lg:text-left lg:w-1/2 font-sans">
-            <h1 className="lg:text-5xl text-4xl font-bold text-gray-900 font-serif mb-4">
+      <div className="hero mt-14 lg:mt-0 min-h-[80vh] bg-black w-full mx-auto">
+        <div className="hero-content flex-col lg:flex-row items-center justify-between pt-16">
+          <div className="text-center mx-auto w-full lg:text-left lg:w-1/2 font-sans ">
+            <h1 className="lg:text-5xl text-4xl font-bold pt-8 text-white font-serif mb-4">
               Our Service
             </h1>
-            <ul className=" text-gray-700">
+            <ul className=" text-white">
             <li className="mb-2">
                 <span className="lg:text-xl text-lg font-semibold font-serif">
                   Full-Stack Authentication System:
@@ -50,7 +50,7 @@ function ServiceHero() {
           </div>
           <div className="lg:w-1/2 lg:pl-8 flex justify-center">
             <div className="w-full lg:w-4/5 x-auto shadow-2xl overflow-hidden rounded-lg">
-              <img className="" src={serviceHero} alt="Hero" />
+              <img className=" pt-10" src={serviceHero} alt="Hero" />
             </div>
           </div>
         </div>

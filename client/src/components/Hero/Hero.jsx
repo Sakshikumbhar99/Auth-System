@@ -10,9 +10,7 @@ function Hero() {
       <div className="hero-content flex flex-col w-full lg:w-2/5 text-center text-white relative">
         <h1 className="text-5xl font-bold mb-6">Hello there</h1>
         <p className="mb-8 font-sans font-semibold">
-          Welcome to our Full-Stack Authentication System! We are your premier destination for secure and efficient
-          authentication solutions. With our expertise and dedication, we're here to safeguard your data and provide
-          a seamless user experience.
+         Welcome to our Full-Stack Authentication System! We provide reliable and secure authentication solutions to protect your data and ensure a smooth user experience. Our goal is to make login, registration, and account management fast, safe, and user-friendly.
         </p>
         <div className="flex gap-4">
           <Link to="/login" className="btn btn-primary">Get Started</Link>

@@ -11,7 +11,7 @@ import {
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import { uploadCloudinary } from "../utils/cloudniary.js";
-import { getMongoosePaginationOption } from "../utils/helpers.js"
+import { getMongoosePaginationOption } from "../utils/helpers.js";
 
 const generateAccessAndRefreshToken = async (userId) => {
   try {
@@ -39,14 +39,18 @@ const userRegistration = AsyncHandler(async (req, res) => {
     throw new ApiError(400, "Passwords do not match");
   }
 
-  const existedUser = await User.findOne({
-    $or: [{ email }, { username }],
-  });
+  const existedUser = await User.findOne({ email });
 
   if (existedUser) {
-    throw new ApiError(400, "User already exists");
+    throw new ApiError(400, "User already exists with this email");
   }
 
+  // if (existedUser) {
+  //   throw new ApiError(400, "User already exists");
+  // }
+
+
+  
   const user = await User.create({
     username,
     email,
@@ -72,26 +76,37 @@ const userRegistration = AsyncHandler(async (req, res) => {
   //   mailgenContent,
   // });
 
-console.log("User registered successfully (email skipped)");
+  console.log("User registered successfully (email skipped)");
 
-  const createUser = await User.findById(user._id).select(
-    "-password -refreshToken -emailVerificationToken -emailVerificationTokenExpiry"
-  );
 
-  if (!createUser) {
-    throw new ApiError(500, "user not created");
-  }
 
-  return res
-    .status(201)
-    .json(
-      new ApiResponse(
-        200,
-        createUser,
-        "Users registered successfully and verification email has been sent on your email."
-      )
-    );
+
+const createUser = await User.findById(user._id).select(
+  "-password -refreshToken -emailVerificationToken -emailVerificationTokenExpiry"
+);
+
+if (!createUser) {
+  throw new ApiError(500, "user not created");
+}
+
+const { accessToken, refreshToken } =
+  await generateAccessAndRefreshToken(user._id);
+
+return res.status(201).json(
+  new ApiResponse(
+    200,
+    {
+      user: createUser,
+      accessToken,
+      refreshToken,
+    },
+    "User registered and logged in successfully"
+  )
+);
 });
+
+
+
 
 const logInUser = AsyncHandler(async (req, res) => {
   const { usernameOrEmail, password } = req.body;
@@ -99,7 +114,7 @@ const logInUser = AsyncHandler(async (req, res) => {
   const user = await User.findOne({
     $or: [
       { email: usernameOrEmail.toLowerCase() },
-      { username: usernameOrEmail }, 
+      { username: usernameOrEmail },
     ],
   });
 
@@ -134,7 +149,8 @@ const logInUser = AsyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: true,
+    secure: false,
+    sameSite: "lax",
     // secure: process.env.NODE_ENV === "production",
   };
 
@@ -168,7 +184,8 @@ const logoutUser = AsyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: true,
+    secure: false,
+    sameSite: "lax",
     // secure:process.env.NODE_ENV==='prodcution'
   };
 
@@ -220,7 +237,7 @@ const verifyEmail = AsyncHandler(async (req, res) => {
 
 const resendEmailVerification = AsyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
-  
+
   if (!user) {
     throw new ApiError(404, "User does not exist");
   }
@@ -250,8 +267,9 @@ const resendEmailVerification = AsyncHandler(async (req, res) => {
 });
 
 const refreshAccessToken = AsyncHandler(async (req, res) => {
-  const incomingRefreshToken =req.cookies.refreshToken || req.body.refreshToken;
-  
+  const incomingRefreshToken =
+    req.cookies.refreshToken || req.body.refreshToken;
+
   if (!incomingRefreshToken) {
     throw new ApiError(404, "Unautorized request");
   }
@@ -278,7 +296,8 @@ const refreshAccessToken = AsyncHandler(async (req, res) => {
 
     const options = {
       httpOnly: true,
-      secure: true,
+      secure: false,
+      sameSite: "lax",
       // secure:process.env.NODE_ENV === "production"
     };
 
@@ -303,8 +322,8 @@ const forgotPassword = AsyncHandler(async (req, res) => {
 
   const user = await User.findOne({
     $or: [
-      { email: usernameOrEmail.toLowerCase() }, 
-      { username: usernameOrEmail }, 
+      { email: usernameOrEmail.toLowerCase() },
+      { username: usernameOrEmail },
     ],
   });
 
@@ -420,69 +439,59 @@ const getCurrentUser = AsyncHandler(async (req, res) => {
     );
 });
 
-const updateUserAvatar=AsyncHandler(async (req,res)=>{
-  const avatarLocalPath=req.file?.path;
-  
-  if(!avatarLocalPath){
-    throw new ApiError(400,"Avatar file is missing")
+const updateUserAvatar = AsyncHandler(async (req, res) => {
+  const avatarLocalPath = req.file?.path;
+
+  if (!avatarLocalPath) {
+    throw new ApiError(400, "Avatar file is missing");
   }
 
-  const avatar=await uploadCloudinary(avatarLocalPath)
+  const avatar = await uploadCloudinary(avatarLocalPath);
 
-  if(!avatar){
-    throw new ApiError(400,"Error while uploading on avatar file")
+  if (!avatar) {
+    throw new ApiError(400, "Error while uploading on avatar file");
   }
 
-  const user=await User.findByIdAndUpdate(
-       req.user?._id,
-       {
-        $set:{
-          avatar:avatar?.url
-        }
-       },
-       {new:true}
-  ).select("-password -refreshToken -emailVerificationToken -emailVerificationExpiry -forgotPasswordToken -forgotPasswordTokenExpiry")
-
- return res
-          .status(200)
-          .json(
-            new ApiResponse(
-              200,
-              user,
-              "Avatar update successfully"
-            )
-          )
-
-})
-
-const updateProfile=AsyncHandler(async (req,res)=>{
-    const {firstName,lastName,username}=req.body
-
-    const user=await User.findById(req.user._id)
-
-    const updateUser=await User.findByIdAndUpdate(
-      req.user._id,
-      {
-        $set:{
-          firstName,
-          lastName,
-          username:username || user.username
-        }
+  const user = await User.findByIdAndUpdate(
+    req.user?._id,
+    {
+      $set: {
+        avatar: avatar?.url,
       },
-      {new:true}
-    ).select("-password -refreshToken -emailVerificationToken -emailVerificationExpiry -forgotPasswordToken -forgotPasswordTokenExpiry")
+    },
+    { new: true }
+  ).select(
+    "-password -refreshToken -emailVerificationToken -emailVerificationExpiry -forgotPasswordToken -forgotPasswordTokenExpiry"
+  );
 
-    return res
-              .status(200)
-              .json(
-                new ApiResponse(
-                  200,
-                  updateUser,
-                  "profile updated successfully"
-                )
-              )
+  return res
+    .status(200)
+    .json(new ApiResponse(200, user, "Avatar update successfully"));
+});
 
-})
+const updateProfile = AsyncHandler(async (req, res) => {
+  const { firstName, lastName, username } = req.body;
+
+  const user = await User.findById(req.user._id);
+
+  const updateUser = await User.findByIdAndUpdate(
+    req.user._id,
+    {
+      $set: {
+        firstName,
+        lastName,
+        username: username || user.username,
+      },
+    },
+    { new: true }
+  ).select(
+    "-password -refreshToken -emailVerificationToken -emailVerificationExpiry -forgotPasswordToken -forgotPasswordTokenExpiry"
+  );
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, updateUser, "profile updated successfully"));
+});
 
 const addUserByAdmin = AsyncHandler(async (req, res) => {
   const { email, username, password, role } = req.body;
@@ -509,46 +518,35 @@ const addUserByAdmin = AsyncHandler(async (req, res) => {
 
   await user.save({ validateBeforeSave: false });
 
-  const newUser=await User.findById(user?._id).select(
-    "-password"
-  )
+  const newUser = await User.findById(user?._id).select("-password");
 
   return res
     .status(200)
     .json(new ApiResponse(200, newUser, "User added Successfully"));
 });
 
+const deleteUserByAdmin = AsyncHandler(async (req, res) => {
+  const { userId } = req.params;
 
-const deleteUserByAdmin=AsyncHandler(async (req,res)=>{
-  const {userId}=req.params
+  const user = await User.findById(userId);
 
-  const user=await User.findById(userId)
-
-  if(!user){
-    throw new ApiError(404,"User is not existed")
+  if (!user) {
+    throw new ApiError(404, "User is not existed");
   }
 
-  const deletedUser=await User.findByIdAndDelete(userId).select("-password")
+  const deletedUser = await User.findByIdAndDelete(userId).select("-password");
 
   return res
-           .status(200)
-           .json(
-            new ApiResponse(
-              200,
-              deletedUser,
-              "User deleted Successfully"
-            )
-           )
-})
+    .status(200)
+    .json(new ApiResponse(200, deletedUser, "User deleted Successfully"));
+});
 
 const getAllUser = AsyncHandler(async (req, res) => {
   const { page = 1, limit = 10 } = req.query;
 
   try {
-    
     const totalUsers = await User.countDocuments();
 
-   
     const totalPages = Math.ceil(totalUsers / limit);
 
     const pipeline = [
@@ -574,63 +572,54 @@ const getAllUser = AsyncHandler(async (req, res) => {
     );
   } catch (error) {
     console.error("Error fetching user details:", error);
-    return res.status(500).json(
-      new ApiResponse(500, null, "Internal server error")
-    );
+    return res
+      .status(500)
+      .json(new ApiResponse(500, null, "Internal server error"));
   }
 });
 
-const allUser=AsyncHandler(async (req,res)=>{
-  const allUser=await User.find({});
+const allUser = AsyncHandler(async (req, res) => {
+  const allUser = await User.find({});
 
   return res
-           .status(200)
-           .json(
-            new ApiResponse(
-              200,
-              allUser,
-              "All User fetched Successfully"
-            )
-           )
-})
-const getUserById=AsyncHandler(async (req,res)=>{
-  const {userId}=req.params;
-  const user=await User.findById(userId)
+    .status(200)
+    .json(new ApiResponse(200, allUser, "All User fetched Successfully"));
+});
+const getUserById = AsyncHandler(async (req, res) => {
+  const { userId } = req.params;
+  const user = await User.findById(userId);
 
   return res
-           .status(200)
-           .json(
-            new ApiResponse(
-              200,
-              user,
-              "User fetched Successfully"
-            )
-           )
-})
+    .status(200)
+    .json(new ApiResponse(200, user, "User fetched Successfully"));
+});
 
-const handleSocialLogin=AsyncHandler(async (req,res)=>{
-  const user=await User.findById(req.user?._id)
+const handleSocialLogin = AsyncHandler(async (req, res) => {
+  const user = await User.findById(req.user?._id);
 
-  if(!user){
-    throw new ApiError(400,"User does not exists")
+  if (!user) {
+    throw new ApiError(400, "User does not exists");
   }
 
-  const {accessToken,refreshToken}=await generateAccessAndRefreshToken(user._id)
+  const { accessToken, refreshToken } = await generateAccessAndRefreshToken(
+    user._id
+  );
 
-  const options={
-    httpOnly:true,
-    // secure:true
-    secure: process.env.NODE_ENV === "production"
-  }
+  const options = {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+    // secure: process.env.NODE_ENV === "production"
+  };
 
-  return res 
-           .status(301)
-           .cookie("accessToken",accessToken,options)
-           .cookie("refreshToken",refreshToken)
-           .redirect(
-            `${process.env.CLIENT_SSO_REDIRECT_URL}?accessToken=${accessToken}&refreshToken=${refreshToken}`
-           )
-})
+  return res
+    .status(301)
+    .cookie("accessToken", accessToken, options)
+    .cookie("refreshToken", refreshToken)
+    .redirect(
+      `${process.env.CLIENT_SSO_REDIRECT_URL}?accessToken=${accessToken}&refreshToken=${refreshToken}`
+    );
+});
 
 export {
   userRegistration,
@@ -651,5 +640,5 @@ export {
   getAllUser,
   handleSocialLogin,
   allUser,
-  getUserById
+  getUserById,
 };

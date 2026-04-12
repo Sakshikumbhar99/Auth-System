@@ -12,11 +12,11 @@ import ContactForm from "../ContactForm/ContactForm";
 function AboutHero() {
   return (
   
-        <div className="hero min-h-[80vh] bg-white w-full mx-auto">
+        <div className="hero min-h-[80vh] bg-black w-full mx-auto">
           <div className="hero-content flex-col lg:flex-row-reverse items-center justify-between ">
             <div className="text-center w-full lg:text-left lg:w-1/2">
-              <h1 className="text-5xl font-bold text-gray-900">About Us</h1>
-              <p className="py-6 text-xl capitalize-first text-gray-800">
+              <h1 className="text-5xl font-bold text-white">About Us</h1>
+              <p className="py-6 text-xl capitalize-first text-white">
                 <span className="text-4xl font-semibold">W</span>elcome to our
                 full-stack authentication system! We are dedicated to providing
                 secure and efficient authentication solutions for businesses of

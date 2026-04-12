@@ -12,16 +12,16 @@ import ContactComp from "../../components/ContactComp/ContactComp";
 function About() {
   return (
     <Layout>
-      <div className="flex flex-col ">
+      <div className="flex flex-col  bg-black text-white">
         {/* Hero section */}
         <AboutHero/>
 
         {/* Mission section */}
-        <div className="hero min-h-[80vh] bg-white w-full mx-auto">
+        <div className="hero min-h-[80vh] bg-black w-full mx-auto">
           <div className="hero-content flex-col lg:flex-row items-center gap-10 justify-between">
             <div className="text-center lg:text-left lg:w-1/2">
-              <h1 className="text-5xl font-bold text-gray-900">Our Mission</h1>
-              <p className="py-6 text-xl capitalize-first text-gray-800">
+              <h1 className="text-5xl font-bold text-white">Our Mission</h1>
+              <p className="py-6 text-xl capitalize-first text-white">
                 <span className="text-4xl font-semibold">A</span>t our company,
                 our mission is to ensure the highest level of security and
                 reliability for your authentication system. We strive to empower
@@ -42,46 +42,46 @@ function About() {
             </div>
           <div className="flex flex-col lg:flex-row mx-4 lg:mx-auto my-10 lg:my-36 justify-between gap-10 items-center">
                    {/* Card 1 */}
-          <div className="flex flex-col gap-5 px-2 lg:px-4 py-8 lg:py-6 bg-white rounded-lg shadow-md text-center">
+          <div className="flex flex-col gap-5 px-2 lg:px-4 py-8 lg:py-6 bg-black rounded-lg shadow-md text-center">
             <img
               src={solution}
               alt="Authentication Solutions"
               className="w-full mx-auto rounded-lg"
             />
-            <h2 className="text-xl lg:text-2xl font-semibold text-gray-900">
+            <h2 className="text-xl lg:text-2xl font-semibold text-white">
               Authentication Solutions
             </h2>
-            <p className="text-sm lg:text-base text-gray-800">
+            <p className="text-sm lg:text-base text-white">
               We offer a wide range of authentication services tailored to your
               specific requirements.
             </p>
           </div>
           {/* Card 2 */}
-          <div className="flex flex-col gap-5 px-2 lg:px-4 py-8 lg:py-6 bg-white rounded-lg shadow-md text-center">
+          <div className="flex flex-col gap-5 px-2 lg:px-4 py-8 lg:py-6 bg-black rounded-lg shadow-md text-center">
             <img
               src={security}
               alt="Security and Reliability"
               className="w-full mx-auto rounded-lg"
             />
-            <h2 className="text-xl lg:text-2xl font-semibold text-gray-900">
+            <h2 className="text-xl lg:text-2xl font-semibold text-white">
               Security and Reliability
             </h2>
-            <p className="text-sm lg:text-base text-gray-800">
+            <p className="text-sm lg:text-base text-white">
               Our systems are built with the latest security protocols to ensure
               the safety of your data.
             </p>
           </div>
           {/* Card 3 */}
-          <div className="flex flex-col px-2 lg:px-4 py-8 lg:py-6 bg-white rounded-lg shadow-md text-center">
+          <div className="flex flex-col px-2 lg:px-4 py-8 lg:py-6 bg-black rounded-lg shadow-md text-center">
             <img
               src={options}
               alt="Customization Options"
               className="w-4/5 mx-auto rounded-lg"
             />
-            <h2 className="text-xl lg:text-2xl font-semibold text-gray-900">
+            <h2 className="text-xl lg:text-2xl font-semibold text-white">
               Customization Options
             </h2>
-            <p className="text-sm lg:text-base text-gray-800">
+            <p className="text-sm lg:text-base text-white">
               We understand that every business is unique, which is why we
               provide customizable solutions to meet your individual needs.
             </p>

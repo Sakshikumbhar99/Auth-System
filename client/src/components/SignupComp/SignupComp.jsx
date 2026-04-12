@@ -6,14 +6,12 @@ import { createAccount } from "../../redux/slice/authSlice";
 import { MdEmail } from "react-icons/md";
 import { FaEye, FaEyeSlash, FaUser } from "react-icons/fa";
 import { FaKey } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function SignupComp() {
   const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfPassword, setShowConfPassword] = useState(false);
-
-
 
   const [signupDetails, setSignupDetials] = useState({
     username: "",
@@ -21,8 +19,6 @@ function SignupComp() {
     password: "",
     confirmPassword: "",
   });
-
-
 
   const onChangeInput = (e) => {
     const { name, value } = e.target;
@@ -33,64 +29,71 @@ function SignupComp() {
     });
   };
 
+  const navigate = useNavigate();
 
+  async function onHandleSubmit(e) {
+    e.preventDefault();
 
-
- async function onHandleSubmit(e) {
-  e.preventDefault();
-
-  if (!signupDetails.username) {
-    toast.error("username is required");
-    return;
-  }
-
-  if (!signupDetails.email) {
-    toast.error("email is required");
-    return;
-  }
-
-  if (!signupDetails.password) {
-    toast.error("password is required");
-    return;
-  }
-
-  if (!signupDetails.confirmPassword) {
-    toast.error("confirmPassword is required");
-    return;
-  }
-
-  if (signupDetails.password !== signupDetails.confirmPassword) {
-    toast.error("Passwords do not match");
-    return;
-  }
-
-  const loadingToastId = toast.loading("Signing up...");
-
-  try {
-    const response = await dispatch(createAccount(signupDetails));
-    console.log(response);
-
-   if (response?.payload?.data) {
-  toast.success("Signup successful 🎉");
-} else {
-      toast.error(response?.payload?.data?.message || "Signup failed");
+    if (!signupDetails.username) {
+      toast.error("username is required");
+      return;
     }
 
-  } catch (error) {
-    toast.error(error?.response?.data?.message || "Error occurred");
-  } finally {
-    toast.dismiss(loadingToastId);
-    setSignupDetials({
-      username: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-    });
+    if (!signupDetails.email) {
+      toast.error("email is required");
+      return;
+    }
+
+    if (!signupDetails.password) {
+      toast.error("password is required");
+      return;
+    }
+
+    if (!signupDetails.confirmPassword) {
+      toast.error("confirmPassword is required");
+      return;
+    }
+
+    if (signupDetails.password !== signupDetails.confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+
+    const loadingToastId = toast.loading("Signing up...");
+
+    try {
+      const response = await dispatch(createAccount(signupDetails));
+      console.log(response);
+
+      if (response?.payload?.data) {
+        toast.success("Account created successfully! Please login to continue.");
+  navigate("/login");
+
+        // ✅ store token
+        localStorage.setItem("accessToken", response.payload.data.accessToken);
+
+        localStorage.setItem(
+          "user",
+          JSON.stringify(response.payload.data.user),
+        );
+
+        // ✅ redirect to home
+        navigate("/");
+      } else {
+        toast.error(response?.payload?.data?.message || "Signup failed");
+      }
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Error occurred");
+    } finally {
+      toast.dismiss(loadingToastId);
+      setSignupDetials({
+        username: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      });
+    }
   }
-}
-
-
-
 
   function toogleShowPassword() {
     setShowPassword(!showPassword);
@@ -98,9 +101,6 @@ function SignupComp() {
   function toogleShowConfPassword() {
     setShowConfPassword(!showConfPassword);
   }
-
-
-
 
   return (
     <div className="w-96 mx-4 lg:mx-auto mt-10">
