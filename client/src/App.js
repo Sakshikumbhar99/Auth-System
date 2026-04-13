@@ -20,6 +20,7 @@ import AssignRolePage from "./Pages/AssignRole/AssignRole";
 
 function App() {
   return (
+     <div className="bg-black min-h-screen text-white">
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About/>}/>
@@ -35,7 +36,7 @@ function App() {
       <Route path="/assign-role" element={<AssignRolePage/>}/>
       <Route path="/assign-role/:userId" element={<OnAssignRole/>}/>
       {/* <Route path="/dashboard" element={<DashboardOverview/>}/> */}
-    </Routes>
+    </Routes></div>
   );
 }
 

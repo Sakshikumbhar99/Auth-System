@@ -51,7 +51,7 @@ function Navbar() {
               id="dropdownButton"
               tabIndex="0"
               role="button"
-              className="btn m-1"
+              className="btn m-1 bg-transparent backdrop-blur-md z-10 text-white"
             >
               {" "}
               {isMenuActive ? (
@@ -63,7 +63,7 @@ function Navbar() {
             <ul
               id="dropdownContent"
               tabIndex="0"
-              className="dropdown-content z-50 menu opacity-100 p-2 shadow bg-base-100 rounded-box w-52"
+              className="dropdown-content z-50 menu opacity-100 p-2 shadow bg-black rounded-box w-52"
             >
               <li>
                 <Link to={"/"}>Home</Link>
